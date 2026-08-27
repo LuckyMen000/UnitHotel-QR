@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <title>Unit Hotel Almaty</title>
+  <meta name="description" content="Unit Hotel Almaty — контакты, маршрут и Wi-Fi для гостей.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-mini"><span class="brand-dot"></span>UNIT HOTEL • ALMATY</div>
+    <div class="langs" aria-label="Language switcher">
+      <button data-lang="kk">KZ</button>
+      <button data-lang="ru" class="active">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="hero-inner">
+        <div class="logo-wrap"><img src="assets/logo.png" alt="Unit Hotel logo"></div>
+        <p class="kicker">ALMATY</p>
+        <h1>UNIT HOTEL</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+
+        <div class="quick">
+          <a id="whatsappBtn" data-event="whatsapp">
+            <svg class="brand-icon whatsapp-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.25a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.956-6.582 6.591-6.582a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.96 6.589-6.592 6.589zm3.615-4.934c-.198-.099-1.17-.578-1.353-.643-.181-.065-.314-.099-.445.099-.132.198-.511.643-.627.775-.115.132-.231.148-.429.05-.198-.1-.836-.308-1.592-.985-.59-.525-.988-1.17-1.104-1.369-.115-.198-.012-.304.087-.403.09-.09.198-.231.297-.347.1-.115.132-.198.198-.33.065-.132.033-.248-.017-.347-.05-.099-.445-1.074-.61-1.47-.16-.385-.323-.332-.445-.338-.115-.006-.247-.007-.379-.007a.729.729 0 0 0-.528.248c-.181.198-.692.677-.692 1.654 0 .977.71 1.92.81 2.052.099.132 1.397 2.132 3.383 2.992.473.205.842.327 1.13.418.475.151.907.13 1.249.079.381-.057 1.17-.479 1.336-.943.165-.462.165-.858.115-.943-.049-.084-.181-.132-.38-.231z"/>
+            </svg>
+            <span data-i18n="whatsapp"></span>
+          </a>
+          <a id="callBtn" data-event="phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.2 3.5 4.7 5.1c-.7.4-1 1.3-.7 2.1 2.3 6.5 5.3 9.5 11.8 11.8.8.3 1.7 0 2.1-.7l1.6-2.5-4.1-2-1.3 1.6c-2.4-1.1-4.4-3.1-5.5-5.5l1.6-1.3-2-4.1Z"/></svg>
+            <span data-i18n="call"></span>
+          </a>
+          <a id="routeBtn" data-event="route">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+            <span data-i18n="route"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card reveal">
+        <p class="eyebrow" data-i18n="contact"></p>
+        <h2>Unit Hotel</h2>
+        <div class="contact-list">
+          <a class="item" id="phoneItem"><span data-i18n="phone"></span><strong id="phoneText"></strong></a>
+          <a class="item" id="instagramItem"><span data-i18n="instagram"></span><strong id="instagramText"></strong></a>
+          <a class="item" id="emailItem"><span>Email</span><strong id="emailText"></strong></a>
+          <div class="item"><span data-i18n="address"></span><strong id="addressText"></strong></div>
+        </div>
+      </section>
+
+      <section class="card map-card reveal">
+        <div class="map-card-head">
+          <div>
+            <p class="eyebrow" data-i18n="navigation"></p>
+            <h2 data-i18n="route"></h2>
+          </div>
+          <span class="map-live"><i></i><span data-i18n="live"></span></span>
+        </div>
+
+        <div class="live-map-wrap">
+          <div id="liveMap" class="live-map"></div>
+
+          <div id="mapOverlay" class="map-overlay">
+            <div class="locator-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5.25"></circle>
+                <path d="M12 2.75v3M12 18.25v3M2.75 12h3M18.25 12h3"></path>
+                <circle cx="12" cy="12" r="1.15" class="locator-dot"></circle>
+              </svg>
+            </div>
+            <strong data-i18n="location_title"></strong>
+            <span data-i18n="location_text"></span>
+            <button id="locateBtn" type="button" data-i18n="locate"></button>
+            <small class="geo-hint" data-i18n="geo_hint"></small>
+          </div>
+        </div>
+
+        <div id="geoStatus" class="geo-status" hidden></div>
+
+        <div class="route-actions">
+          <a id="dgisRouteBtn" class="dgis-route-btn">
+            <span class="dgis-badge">2GIS</span>
+            <span class="route-copy">
+              <b data-i18n="build_route"></b>
+              <small data-i18n="from_my_location"></small>
+            </span>
+            <span class="route-arrow">→</span>
+          </a>
+
+          <div class="map-buttons compact">
+            <a id="yandexBtn">Yandex Maps</a>
+            <a id="googleBtn">Google Maps</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card wifi-card reveal">
+        <p class="eyebrow">WI-FI</p>
+        <h2 data-i18n="wifi"></h2>
+        <p class="note" data-i18n="wifi_note"></p>
+
+        <div class="wifi-grid">
+          <div class="wifi-row"><small data-i18n="floor1"></small><b id="wifi1"></b></div>
+          <div class="wifi-row"><small data-i18n="floor2"></small><b id="wifi2"></b></div>
+          <div class="wifi-row"><small data-i18n="floor3"></small><b id="wifi3"></b></div>
+        </div>
+
+        <div class="password">
+          <div><small data-i18n="password"></small><br><strong id="wifiPassword"></strong></div>
+          <button class="copy-btn" id="copyWifi" data-i18n="copy"></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><span data-i18n="footer"></span> · © 2026</footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
